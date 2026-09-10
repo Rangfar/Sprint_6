@@ -1,35 +1,38 @@
 import allure
-from selenium.webdriver.support import expected_conditions
-from selenium.webdriver.support.wait import WebDriverWait
 from constants import HOME_PAGE_URL
+from locators.base_page_locators import BasePageLocators
 from locators.main_page_locators import MainPageLocators
 from locators.order_page_locators import OrderPageLocators
+from pages.base_page import BasePage
 
-class MainPage:
-
-    def __init__(self, driver):
-        self.driver = driver
+class MainPage(BasePage):
 
     @allure.step('Открытие главной страницы сайта')
     def open_home_page(self):
-        self.driver.get(HOME_PAGE_URL)
-        WebDriverWait(self.driver, 10).until(expected_conditions.visibility_of_element_located(MainPageLocators.MAIN_PAGE_TITLE))
-
-    def scroll_to_element(self, element):
-        self.driver.execute_script("arguments[0].scrollIntoView();", self.driver.find_element(*element))
-        WebDriverWait(self.driver, 10).until(expected_conditions.element_to_be_clickable(element))
+        self.open_page(HOME_PAGE_URL)
+        self.wait_load_element(MainPageLocators.MAIN_PAGE_TITLE)
 
     @allure.step('Поиск и клик по элементу списка')
-    def find_and_click_list_element(self, element_locator):
-        self.scroll_to_element(element_locator)
-        self.driver.find_element(*element_locator).click()
+    def find_and_click_list_element(self, locator):
+        self.scroll_to_element(locator)
+        self.click_to_element(locator)
 
-    @allure.step('Получен текст ответа на вопрос списка')
-    def get_text_answer(self, element_locator):
-        return self.driver.find_element(*element_locator).text
+    @allure.step('Клик по кнопке Заказать в верхней части страницы')
+    def click_order_button_header(self):
+        self.click_to_element(BasePageLocators.HEADER_ORDER_BUTTON)
+        self.wait_load_element(OrderPageLocators.ORDER_PAGE_FIRST_TITLE)
 
     @allure.step('Клик по кнопке Заказать в основной части страницы')
     def click_order_button(self):
-        self.driver.execute_script("arguments[0].scrollIntoView();", self.driver.find_element(*MainPageLocators.BODY_ORDER_BUTTON))
-        self.driver.find_element(*MainPageLocators.BODY_ORDER_BUTTON).click()
-        WebDriverWait(self.driver, 10).until(expected_conditions.visibility_of_element_located(OrderPageLocators.ORDER_PAGE_FIRST_TITLE))
+        self.scroll_to_element(MainPageLocators.BODY_ORDER_BUTTON)
+        self.click_to_element(MainPageLocators.BODY_ORDER_BUTTON)
+        self.wait_load_element(OrderPageLocators.ORDER_PAGE_FIRST_TITLE)
+
+    @allure.step('Клик по слову Самокат')
+    def click_logo_scooter(self):
+        self.click_to_element(BasePageLocators.LOGO_SCOOTER)
+        self.wait_load_element(MainPageLocators.MAIN_PAGE_TITLE)
+        
+    @allure.step('Клик по слову Яндекс')
+    def click_logo_yandex(self):
+        self.click_to_element(BasePageLocators.LOGO_YANDEX)

@@ -45,10 +45,6 @@ class OrderPage(BasePage):
     def click_confirm_order(self):
         self.click_to_element(OrderPageLocators.CONFIRM_ORDER_BUTTON)
 
-    @allure.step('Выход со страницы оформления заказа')
-    def click_status_button(self):
-        self.click_to_element(OrderPageLocators.VIEW_STATUS_BUTTON)
-
     @allure.step('Ожидание открытия окна об успешности заказа')
     def wait_info_window(self):
         return self.wait_load_element(OrderPageLocators.CONFIRM_ORDER_TITLE)

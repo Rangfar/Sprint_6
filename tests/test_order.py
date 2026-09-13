@@ -1,4 +1,3 @@
-import pytest
 import allure
 from selenium.webdriver.support.wait import WebDriverWait
 from constants import HOME_PAGE_URL, DZEN_URL
@@ -18,7 +17,6 @@ class TestOrder:
         order_page.filling_order_form(name, surname, address, station, phone) #заполнение первой страницы заказа
         order_page.filling_confirm_order_form(date, period, color, comment) #заполнение второй страницы заказа
         assert order_page.wait_info_window() #ожидание и проверка вывода окна успешного оформления заказа
-        order_page.click_status_button() #клик по кнопке Посмотреть статус (для того чтобы закрыть окно)
 
     @allure.title('Оформление заказа через кнопку Заказа в основной части страницы')
     def test_order_valid_values_down_botton(self, driver):
